@@ -1,5 +1,6 @@
 - [Home](Home)
   - [Netension.Monitoring.Core](Netension.Monitoring.Core)
+    - [Usage](Netension.Monitoring.Core#Usage)
   - [Netension.Monitoring.Prometheus](Netension.Monitoring.Prometheus)
     - [Usage](Netension.Monitoring.Prometheus#Usage)
     - [Promethues](Prometheus)
