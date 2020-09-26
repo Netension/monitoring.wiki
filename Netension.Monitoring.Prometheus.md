@@ -1,6 +1,6 @@
 Makes easier to use the [Prometheus](https://prometheus.io/) metrics.
 
-[Prometheus](https://prometheus.io/) is an open-source system monitoring and alerting toolkit.<br/>
+[Prometheus](https://prometheus.io/) is an open-source system monitoring and alerting toolkit.
 ---
 
 # IPrometheusMetricsRegistry
