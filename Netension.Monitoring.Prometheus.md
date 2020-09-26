@@ -12,7 +12,7 @@ If a metric already exists with the given name and type the registration will be
 ```csharp
 public class ExampleClass
 {
-   var _prometheusMetricsRegistry;
+    private readonly IPrometheusMetricsRegistry _prometheusMetricsRegistry;
 
     public ExampleClass(IPrometheusMetricsRegistry prometheusMetricsRegistry)
     {
@@ -37,7 +37,7 @@ public class ExampleClass
 ```csharp
 public class ExampleClass
 {
-   var _prometheusMetricsRegistry;
+   private readonly IPrometheusMetricsRegistry _prometheusMetricsRegistry;
 
     public ExampleClass(IPrometheusMetricsRegistry prometheusMetricsRegistry)
     {
@@ -62,7 +62,7 @@ public class ExampleClass
 ```csharp
 public class ExampleClass
 {
-   var _prometheusMetricsRegistry;
+    private readonly IPrometheusMetricsRegistry _prometheusMetricsRegistry;
 
     public ExampleClass(IPrometheusMetricsRegistry prometheusMetricsRegistry)
     {
@@ -94,7 +94,7 @@ public class ExampleClass
 ```csharp
 public class ExampleClass
 {
-   var _prometheusMetricsRegistry;
+    private readonly IPrometheusMetricsRegistry _prometheusMetricsRegistry;
 
     public ExampleClass(IPrometheusMetricsRegistry prometheusMetricsRegistry)
     {
@@ -126,7 +126,7 @@ If the [Counter](https://github.com/prometheus-net/prometheus-net#counters) does
 ```csharp
 public class ExampleClass
 {
-   var _counterCollection;
+    private readonly ICounterCollection _counterCollection;
 
     public ExampleClass(ICounterCollection counterCollection)
     {
@@ -147,7 +147,7 @@ If the [Counter](https://github.com/prometheus-net/prometheus-net#counters) does
 ```csharp
 public class ExampleClass
 {
-   var _counterCollection;
+    private readonly ICounterCollection _counterCollection;
 
     public ExampleClass(ICounterCollection counterCollection)
     {
@@ -179,7 +179,7 @@ If the [Counter](https://github.com/prometheus-net/prometheus-net#counters) does
 ```csharp
 public class ExampleClass
 {
-   var _counterCollection;
+    private readonly ICounterCollection _counterCollection;
 
     public ExampleClass(ICounterCollection counterCollection)
     {
@@ -217,10 +217,10 @@ __2. step - Push metric value:__ Push metric value via metric collections.
 ```csharp
 public class ExampleClass
 {
-   var _counterCollection;
-   var _gaugeCollection ;
-   var _histogramCollection ;
-   var _summaryCollection ;
+    private readonly ICounterCollection _counterCollection;
+    private readonly IGaugeCollection _gaugeCollection ;
+    private readonly IHistogramCollection _histogramCollection ;
+    private readonly ISummaryCollection _summaryCollection ;
 
     public ExampleClass(ICounterCollection counterCollection, IGaugeCollection gaugeCollection, IHistogramCollection histogramCollection, ISummaryCollection summaryCollection)
     {
