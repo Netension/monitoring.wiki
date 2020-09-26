@@ -7,6 +7,7 @@
     - [IGaugeCollection](Netension.Monitoring.Prometheus#IGaugeCollection)
     - [IHistogramCollection](Netension.Monitoring.Prometheus#IHistogramCollection)
     - [ISummaryCollection](Netension.Monitoring.Prometheus#ISummaryCollection)
+    - [Use in .NET Core](https://github.com/Netension/monitoring/wiki/Netension.Monitoring.Prometheus#use-in-net-core)
     - [Promethues](Prometheus)
       - [Installation](Prometheus#Installation)
       - [Visualization](Prometheus#Visualization)
