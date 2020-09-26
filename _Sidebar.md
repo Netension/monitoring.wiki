@@ -1,6 +1,6 @@
 - [Home](Home)
   - [Netension.Monitoring.Core](Netension.Monitoring.Core)
-    - [Usage](Netension.Monitoring.Core#Usage)
+    - [StopwatchCollection](Netension.Monitoring.Core#StopwatchCollection)
   - [Netension.Monitoring.Prometheus](Netension.Monitoring.Prometheus)
     - [StopwatchCollection](Netension.Monitoring.Prometheus#StopwatchCollection)
     - [Promethues](Prometheus)
