@@ -2,7 +2,6 @@ Makes easier to use the [Prometheus](https://prometheus.io/) metrics.
 
 [Prometheus](https://prometheus.io/) is an open-source system monitoring and alerting toolkit.
 ---
-
 # IPrometheusMetricsRegistry
 Manage the registrations of [Prometheus](https://prometheus.io/) metrics.
 
