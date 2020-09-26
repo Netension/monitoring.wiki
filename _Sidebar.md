@@ -2,7 +2,7 @@
   - [Netension.Monitoring.Core](Netension.Monitoring.Core)
     - [StopwatchCollection](Netension.Monitoring.Core#StopwatchCollection)
   - [Netension.Monitoring.Prometheus](Netension.Monitoring.Prometheus)
-    - [StopwatchCollection](Netension.Monitoring.Prometheus#StopwatchCollection)
+    - [IPrometheusMetricsRegistry](Netension.Monitoring.Prometheus#IPrometheusMetricsRegistry)
     - [Promethues](Prometheus)
       - [Installation](Prometheus#Installation)
       - [Visualization](Prometheus#Visualization)
