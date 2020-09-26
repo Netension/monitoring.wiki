@@ -114,3 +114,27 @@ public class ExampleClass
     }
 }
 ```
+
+# ICounterCollection
+Manage [Prometheus](https://prometheus.io/)'s [Counter](https://prometheus.io/docs/concepts/metric_types/#counter) metric type.
+
+## Get a metric
+Get [Counter](https://github.com/prometheus-net/prometheus-net#counters) type.
+If the [Counter](https://github.com/prometheus-net/prometheus-net#counters) does not exist with the given key ```InvalidOperationException``` will be thrown.
+
+```csharp
+public class ExampleClass
+{
+   var _counterCollection;
+
+    public ExampleClass(ICounterCollection counterCollection)
+    {
+        _counterCollection = counterCollection;
+    }
+
+    public void Method()
+    {
+        var counter = _counterCollection["counter"];
+    }
+}
+```
