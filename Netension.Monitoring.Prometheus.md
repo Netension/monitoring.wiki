@@ -114,6 +114,7 @@ public class ExampleClass
     }
 }
 ```
+---
 
 # ICounterCollection
 Manage [Prometheus](https://prometheus.io/)'s [Counter](https://prometheus.io/docs/concepts/metric_types/#counter) metric type.
@@ -135,6 +136,61 @@ public class ExampleClass
     public void Method()
     {
         var counter = _counterCollection["counter"];
+    }
+}
+```
+
+## Increase
+Increase the value of a [Counter](https://prometheus.io/docs/concepts/metric_types/#counter) metric type.
+If the [Counter](https://github.com/prometheus-net/prometheus-net#counters) does not exist with the given key ```InvalidOperationException``` will be thrown.
+
+```csharp
+public class ExampleClass
+{
+   var _counterCollection;
+
+    public ExampleClass(ICounterCollection counterCollection)
+    {
+        _counterCollection = counterCollection;
+    }
+
+    public void Method()
+    {
+        // Increase counter value with 1.0
+        _counterCollection.Increase("counter");
+
+        // Increase counter value with 1.0 and labels
+        _counterCollection.Increase("counter", "label");
+
+        // Increase counter value with custom increment
+        _counterCollection.Increase("counter", 2.0);
+
+        // Increase counter value with custom increment and labels
+        _counterCollection.Increase("counter", 2.0, "label");
+    }
+}
+
+```## Set
+Set the value of a [Counter](https://prometheus.io/docs/concepts/metric_types/#counter) metric type.
+If the [Counter](https://github.com/prometheus-net/prometheus-net#counters) does not exist with the given key ```InvalidOperationException``` will be thrown.
+
+```csharp
+public class ExampleClass
+{
+   var _counterCollection;
+
+    public ExampleClass(ICounterCollection counterCollection)
+    {
+        _counterCollection = counterCollection;
+    }
+
+    public void Method()
+    {
+        // Set the counter value to 5.0
+        _counterCollection.Set("counter", 5.0);
+
+        // Set the counter value to 5.0 with labels
+        _counterCollection.Set("counter", 5.0, "label");
     }
 }
 ```
