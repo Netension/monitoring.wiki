@@ -2,7 +2,7 @@
   - [Netension.Monitoring.Core](Netension.Monitoring.Core)
     - [Usage](Netension.Monitoring.Core#Usage)
   - [Netension.Monitoring.Prometheus](Netension.Monitoring.Prometheus)
-    - [Usage](Netension.Monitoring.Prometheus#Usage)
+    - [StopwatchCollection](Netension.Monitoring.Prometheus#StopwatchCollection)
     - [Promethues](Prometheus)
       - [Installation](Prometheus#Installation)
       - [Visualization](Prometheus#Visualization)
