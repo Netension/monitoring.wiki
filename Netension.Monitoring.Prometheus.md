@@ -5,8 +5,112 @@ Makes easier to use the [Prometheus](https://prometheus.io/) metrics.
 # IPrometheusMetricsRegistry
 Manage the registrations of [Prometheus](https://prometheus.io/) metrics.
 
-- __[Counter](https://prometheus.io/docs/concepts/metric_types/#counter)__<br/>
-- __[Gauge](https://prometheus.io/docs/concepts/metric_types/#counter)__<br/>
-- __[Histogram](https://prometheus.io/docs/concepts/metric_types/#counter)__<br/>
-- __[Summary](https://prometheus.io/docs/concepts/metric_types/#counter)__<br/>
+If a metric already exists with the given name and type the registration will be skipped.
 
+## Usage
+### [Counter](https://prometheus.io/docs/concepts/metric_types/#counter)
+```csharp
+public class ExampleClass
+{
+   var _prometheusMetricsRegistry;
+
+    public ExampleClass(IPrometheusMetricsRegistry prometheusMetricsRegistry)
+    {
+        _prometheusMetricsRegistry = prometheusMetricsRegistry;
+    }
+
+    public void Method()
+    {
+        // Register with metric definition
+        _prometheusMetricsRegistry.RegisterCounter(Metrics.CreateCounter("Name", "Description", new string[] { "label" }));
+
+       // Register with name and description
+        _prometheusMetricsRegistry.RegisterCounter("Name", "Description");
+
+       // Register with name, description and labels
+        _prometheusMetricsRegistry.RegisterCounter("Name", "Description", new List<string> { "label" });
+    }
+}
+```
+### [Gauge](https://prometheus.io/docs/concepts/metric_types/#gauge)
+
+```csharp
+public class ExampleClass
+{
+   var _prometheusMetricsRegistry;
+
+    public ExampleClass(IPrometheusMetricsRegistry prometheusMetricsRegistry)
+    {
+        _prometheusMetricsRegistry = prometheusMetricsRegistry;
+    }
+
+    public void Method()
+    {
+        // Register with metric definition
+        _prometheusMetricsRegistry.RegisterGauge(Metrics.CreateGauge("Name", "Description", new string[] { "label" }));
+
+       // Register with name and description
+        _prometheusMetricsRegistry.RegisterGauge("Name", "Description");
+
+       // Register with name, description and labels
+        _prometheusMetricsRegistry.RegisterGauge("Name", "Description", new List<string> { "label" });
+    }
+}
+```
+
+### [Histogram](https://prometheus.io/docs/concepts/metric_types/#histogram)
+```csharp
+public class ExampleClass
+{
+   var _prometheusMetricsRegistry;
+
+    public ExampleClass(IPrometheusMetricsRegistry prometheusMetricsRegistry)
+    {
+        _prometheusMetricsRegistry = prometheusMetricsRegistry;
+    }
+
+    public void Method()
+    {
+        // Register with metric definition
+        _prometheusMetricsRegistry.RegisterHistogram(Metrics.CreateHistogram("Name", "Description", new string[] { "label" }));
+
+       // Register with name and description
+        _prometheusMetricsRegistry.RegisterHistogram("Name", "Description");
+
+       // Register with name, description and labels
+        _prometheusMetricsRegistry.RegisterHistogram("Name", "Description", new List<string> { "label" });
+
+       // Register with name, description and buckets
+        _prometheusMetricsRegistry.RegisterHistogram("Name", "Description", new List<double> { 1.0, 2.0 });
+
+       // Register with name, description, buckets and labels
+        _prometheusMetricsRegistry.RegisterHistogram("Name", "Description", new List<double> { 1.0, 2.0 }, new List<string> { "label" });
+    }
+}
+```
+
+### [Summary](https://prometheus.io/docs/concepts/metric_types/#summary)
+
+```csharp
+public class ExampleClass
+{
+   var _prometheusMetricsRegistry;
+
+    public ExampleClass(IPrometheusMetricsRegistry prometheusMetricsRegistry)
+    {
+        _prometheusMetricsRegistry = prometheusMetricsRegistry;
+    }
+
+    public void Method()
+    {
+        // Register with metric definition
+        _prometheusMetricsRegistry.RegisterSummary(Metrics.CreateGauge("Name", "Description", new string[] { "label" }));
+
+       // Register with name and description
+        _prometheusMetricsRegistry.RegisterSummary("Name", "Description");
+
+       // Register with name, description and labels
+        _prometheusMetricsRegistry.RegisterSummary("Name", "Description", new List<string> { "label" });
+    }
+}
+```
