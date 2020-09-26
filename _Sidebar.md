@@ -3,5 +3,5 @@
   - [Netension.Monitoring.Prometheus](Netension.Monitoring.Prometheus)
     - [Usage](Netension.Monitoring.Prometheus#Usage)
     - [Promethues](Prometheus)
-      - [Prometheus](Prometheus#Installation)
+      - [Installation](Prometheus#Installation)
       - [Visualization](Prometheus#Visualization)
