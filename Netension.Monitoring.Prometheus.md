@@ -212,7 +212,7 @@ public void Configure(IServiceCollection services)
 }
 ```
 
-__2. step - Push metric value:__ Push metric value via the proper metric collection.
+__2. step - Push metric value:__ Push metric value via metric collections.
 
 ```csharp
 public class ExampleClass
