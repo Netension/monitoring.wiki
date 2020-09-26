@@ -170,7 +170,9 @@ public class ExampleClass
     }
 }
 
-```## Set
+```
+
+## Set
 Set the value of a [Counter](https://prometheus.io/docs/concepts/metric_types/#counter) metric type.
 If the [Counter](https://github.com/prometheus-net/prometheus-net#counters) does not exist with the given key ```InvalidOperationException``` will be thrown.
 
