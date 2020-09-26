@@ -1,6 +1,7 @@
 Makes easier to use the [Prometheus](https://prometheus.io/) metrics.
 
 [Prometheus](https://prometheus.io/) is an open-source system monitoring and alerting toolkit.<br/>
+--
 
 # IPrometheusMetricsRegistry
 Manage the registrations of [Prometheus](https://prometheus.io/) metrics.
@@ -114,7 +115,6 @@ public class ExampleClass
     }
 }
 ```
----
 
 # ICounterCollection
 Manage [Prometheus](https://prometheus.io/)'s [Counter](https://prometheus.io/docs/concepts/metric_types/#counter) metric type.
@@ -196,7 +196,7 @@ public class ExampleClass
     }
 }
 ```
-
+---
 # Usage in [.NET Core](https://docs.microsoft.com/en-us/dotnet/core/introduction)
 __1. step - Register metrics:__ Register neccessary types and metrics with ```AddPrometheusMetrics()``` [```IServiceCollection```](https://docs.microsoft.com/en-us/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection?view=dotnet-plat-ext-3.1) extension method.
 ```csharp
