@@ -37,7 +37,7 @@ public class ExampleClass
 ```csharp
 public class ExampleClass
 {
-   private readonly IPrometheusMetricsRegistry _prometheusMetricsRegistry;
+    private readonly IPrometheusMetricsRegistry _prometheusMetricsRegistry;
 
     public ExampleClass(IPrometheusMetricsRegistry prometheusMetricsRegistry)
     {
