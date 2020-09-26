@@ -197,7 +197,7 @@ public class ExampleClass
 }
 ```
 
-# Use in [.NET Core](https://docs.microsoft.com/en-us/dotnet/core/introduction)
+# Usage in [.NET Core](https://docs.microsoft.com/en-us/dotnet/core/introduction)
 __1. step - Register metrics:__ Register neccessary types and metrics with ```AddPrometheusMetrics()``` [```IServiceCollection```](https://docs.microsoft.com/en-us/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection?view=dotnet-plat-ext-3.1) extension method.
 ```csharp
 public void Configure(IServiceCollection services)
