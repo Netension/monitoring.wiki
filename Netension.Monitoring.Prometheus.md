@@ -197,4 +197,4 @@ public class ExampleClass
 }
 ```
 
-# Integrate and use in [.NET Core](https://docs.microsoft.com/en-us/dotnet/core/introduction)
+# Use in [.NET Core](https://docs.microsoft.com/en-us/dotnet/core/introduction)
