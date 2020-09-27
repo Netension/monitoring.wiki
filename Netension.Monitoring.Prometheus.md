@@ -115,6 +115,7 @@ public class ExampleClass
 }
 ```
 
+---
 # ICounterCollection
 Manage [Prometheus](https://prometheus.io/)'s [Counter](https://prometheus.io/docs/concepts/metric_types/#counter) metric type.
 
@@ -195,6 +196,201 @@ public class ExampleClass
     }
 }
 ```
+
+---
+# IGaugeCollection
+Manage [Prometheus](https://prometheus.io/)'s [Gauge](https://prometheus.io/docs/concepts/metric_types/#gauge) metric type.
+
+## Get a metric
+Get [Gauge](https://github.com/prometheus-net/prometheus-net#gauges) type.
+If the [Gauge](https://github.com/prometheus-net/prometheus-net#gauges) does not exist with the given key ```InvalidOperationException``` will be thrown.
+
+## Increase
+Increase the value of a [Gauge](https://prometheus.io/docs/concepts/metric_types/#gauge) metric type.
+If the [Gauge](https://github.com/prometheus-net/prometheus-net#gauges) does not exist with the given key ```InvalidOperationException``` will be thrown.
+
+```csharp
+public class ExampleClass
+{
+    private readonly IGaugeCollection _gaugeCollection;
+
+    public ExampleClass(IGaugeCollection gaugeCollection)
+    {
+        _gaugeCollection = gaugeCollection;
+    }
+
+    public void Method()
+    {
+        // Increase gauge value with 1.0
+        _gaugeCollection.Increase("gauge");
+
+        // Increase gauge value with 1.0 and labels
+        _gaugeCollection.Increase("gauge", "label");
+
+        // Increase gauge value with custom increment
+        _gaugeCollection.Increase("gauge", 2.0);
+
+        // Increase gauge value with custom increment and labels
+        _gaugeCollection.Increase("gauge", 2.0, "label");
+    }
+}
+
+```
+
+## Decrease
+Decrease the value of a [Gauge](https://prometheus.io/docs/concepts/metric_types/#gauge) metric type.
+If the [Gauge](https://github.com/prometheus-net/prometheus-net#gauges) does not exist with the given key ```InvalidOperationException``` will be thrown.
+
+```csharp
+public class ExampleClass
+{
+    private readonly IGaugeCollection _gaugeCollection;
+
+    public ExampleClass(IGaugeCollection gaugeCollection)
+    {
+        _gaugeCollection = gaugeCollection;
+    }
+
+    public void Method()
+    {
+        // Decrease gauge value with 1.0
+        _gaugeCollection.Decrease("gauge");
+
+        // Decrease gauge value with 1.0 and labels
+        _gaugeCollection.Decrease("gauge", "label");
+
+        // Decrease gauge value with custom decrement
+        _gaugeCollection.Decrease("gauge", 2.0);
+
+        // Decrease gauge value with custom decrement and labels
+        _gaugeCollection.Decrease("gauge", 2.0, "label");
+    }
+}
+
+```
+
+## Set
+Set the value of a [Gauge](https://prometheus.io/docs/concepts/metric_types/#gauge) metric type.
+If the [Gauge](https://github.com/prometheus-net/prometheus-net#gauges) does not exist with the given key ```InvalidOperationException``` will be thrown.
+
+```csharp
+public class ExampleClass
+{
+    private readonly IGaugeCollection _gaugeCollection;
+
+    public ExampleClass(IGaugeCollection gaugeCollection)
+    {
+        _gaugeCollection = gaugeCollection;
+    }
+
+    public void Method()
+    {
+        // Set the gauge value to 5.0
+        _gaugeCollection.Set("gauge", 5.0);
+
+        // Set the counter value to 5.0 with labels
+        _gaugeCollection.Set("gauge", 5.0, "label");
+    }
+}
+```
+
+---
+# IHistogramCollection
+Manage [Prometheus](https://prometheus.io/)'s [Histogram](https://prometheus.io/docs/concepts/metric_types/#histogram) metric type.
+
+## Get a metric
+Get [Histogram](https://github.com/prometheus-net/prometheus-net#histograms) type.
+If the [Histogram](https://github.com/prometheus-net/prometheus-net#histograms) does not exist with the given key ```InvalidOperationException``` will be thrown.
+
+## Observe
+Push a new value to the [Histogram](https://prometheus.io/docs/concepts/metric_types/#histogram).
+If the [Histogram](https://github.com/prometheus-net/prometheus-net#histograms) does not exist with the given key ```InvalidOperationException``` will be thrown.
+
+```csharp
+public class ExampleClass
+{
+    private readonly IHistogramCollection _histogramCollection;
+
+    public ExampleClass(IHistogramCollection histogramCollection)
+    {
+        _histogramCollection = histogramCollection;
+    }
+
+    public void Method()
+    {
+        // Push 5.0 as new value
+        _histogramCollection.Observe("histogram", 5.0);
+
+        // Push 5.0 as new value with labels
+        _histogramCollection.Observe("histogram", 5.0, "label");
+    }
+}
+```
+
+---
+# ISummaryCollection
+Manage [Prometheus](https://prometheus.io/)'s [Summary](https://prometheus.io/docs/concepts/metric_types/#summary) metric type.
+
+## Get a metric
+Get [Summary](https://github.com/prometheus-net/prometheus-net#summaries) type.
+If the [Summary](https://github.com/prometheus-net/prometheus-net#summaries) does not exist with the given key ```InvalidOperationException``` will be thrown.
+
+## Observe
+Push a new value to the [Summary](https://prometheus.io/docs/concepts/metric_types/#summary).
+If the [Summary](https://github.com/prometheus-net/prometheus-net#summaries) does not exist with the given key ```InvalidOperationException``` will be thrown.
+
+```csharp
+public class ExampleClass
+{
+    private readonly ISummaryCollection _summaryCollection;
+
+    public ExampleClass(ISummaryCollection summaryCollection)
+    {
+        _summaryCollection = summaryCollection;
+    }
+
+    public void Method()
+    {
+        // Push 5.0 as new value
+        _summaryCollection.Observe("summary", 5.0);
+
+        // Push 5.0 as new value with labels
+        _summaryCollection.Observe("summary", 5.0, "label");
+    }
+}
+```
+
+## Measure duration
+Measure the run time of a code snippet and push the result to the [Summary](https://prometheus.io/docs/concepts/metric_types/#summary).
+If the [Summary](https://github.com/prometheus-net/prometheus-net#summaries) does not exist with the given key ```InvalidOperationException``` will be thrown.
+
+```csharp
+public class ExampleClass
+{
+    private readonly ISummaryCollection _summaryCollection;
+
+    public ExampleClass(ISummaryCollection summaryCollection)
+    {
+        _summaryCollection = summaryCollection;
+    }
+
+    public void Method()
+    {
+        // Measure duration
+        using (_summaryCollection.StartDurationMeasurement("duration"))
+        {
+            // Do something
+        }
+
+        // Measure duration with labels
+        using (_summaryCollection.StartDurationMeasurement("duration", "label"))
+        {
+            // Do something
+        }
+    }
+}
+```
+
 ---
 # Usage in [.NET Core](https://docs.microsoft.com/en-us/dotnet/core/introduction)
 __1. step - Install NuGet:__ [Netension.Monitoring.Prometheus](https://www.nuget.org/packages/Netension.Monitoring.Prometheus/) NuGet package.
